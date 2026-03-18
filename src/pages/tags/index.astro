@@ -1,0 +1,44 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import { SITE_TITLE } from '../../consts';
+import { getPublishedPosts, normalizeTagToCamelCase } from '../../lib/content';
+
+const posts = await getPublishedPosts();
+const tagCounts = new Map<string, number>();
+
+for (const post of posts) {
+  for (const tag of post.data.tags ?? []) {
+    const normalizedTag = normalizeTagToCamelCase(tag);
+    tagCounts.set(normalizedTag, (tagCounts.get(normalizedTag) ?? 0) + 1);
+  }
+}
+
+const tags = Array.from(tagCounts.entries()).sort((a, b) =>
+  a[0].localeCompare(b[0]),
+);
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <BaseHead title={`标签 | ${SITE_TITLE}`} description="浏览所有博客标签" />
+  </head>
+  <body>
+    <Header />
+    <main>
+      <h1>标签</h1>
+      <ul>
+        {
+          tags.map(([tag, count]) => (
+            <li>
+              <a href={`/tags/${encodeURIComponent(tag)}/`}>{tag}</a> ({count})
+            </li>
+          ))
+        }
+      </ul>
+    </main>
+    <Footer />
+  </body>
+</html>

@@ -14,6 +14,8 @@ Features:
 - ✅ Sitemap support
 - ✅ RSS Feed support
 - ✅ Markdown & MDX support
+- ✅ Draft visibility controlled by env var (`SHOW_DRAFTS`)
+- ✅ Bilingual tags (`camelCase` English + original Chinese)
 
 ## 🚀 Project Structure
 
@@ -39,6 +41,30 @@ There's nothing special about `src/components/`, but that's where we like to put
 The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
 
 Any static assets, like images, can be placed in the `public/` directory.
+
+## ⚙️ Environment Variables
+
+Copy `.env.example` to `.env` and configure:
+
+```sh
+SHOW_DRAFTS=false
+```
+
+- `SHOW_DRAFTS=true`: include `draft: true` posts in blog list, tag pages, post routes, and RSS.
+- any other value / not set: hide draft posts.
+
+## 🏷️ Tag Rules
+
+- English tags use `camelCase` (e.g. `astroBlog`, `performanceTips`).
+- Chinese tags keep the original text (e.g. `入门指南`).
+- Tag URLs are encoded directly from the original tag value.
+
+Available routes:
+
+- `/blog/` blog list
+- `/blog/[...slug]` post details (auto slug from `post.id`)
+- `/tags/` all tags
+- `/tags/[tag]/` tag archive
 
 ## 🧞 Commands
 

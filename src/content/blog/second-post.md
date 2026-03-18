@@ -1,6 +1,10 @@
 ---
 title: 'Second post'
 description: 'Lorem ipsum dolor sit amet'
+tags:
+  - contentWorkflow
+  - 编辑体验
+draft: true
 pubDate: 'Jul 15 2022'
 heroImage: '../../assets/blog-placeholder-4.jpg'
 ---
